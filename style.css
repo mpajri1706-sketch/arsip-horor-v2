@@ -1,0 +1,200 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #09090b;
+  color: #e4e4e7;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Lapisan gambar hantu di background */
+.ghost-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(153, 27, 27, 0.22), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(63, 63, 70, 0.16), transparent 50%);
+}
+
+.ghost {
+  position: absolute;
+  color: rgba(244, 244, 245, 0.065);
+  filter: blur(0.6px);
+}
+
+.ghost-1 {
+  width: 240px;
+  top: 8%;
+  left: -30px;
+  animation: floatGhostA 12s ease-in-out infinite;
+}
+
+.ghost-2 {
+  width: 190px;
+  top: 48%;
+  right: -20px;
+  animation: floatGhostB 15s ease-in-out infinite;
+}
+
+.ghost-3 {
+  width: 150px;
+  bottom: 6%;
+  left: 18%;
+  animation: floatGhostC 18s ease-in-out infinite;
+}
+
+@keyframes floatGhostA {
+  0%, 100% { transform: translateY(0px) rotate(-4deg); }
+  50% { transform: translateY(-24px) rotate(3deg); }
+}
+
+@keyframes floatGhostB {
+  0%, 100% { transform: translateY(0px) rotate(5deg); }
+  50% { transform: translateY(-30px) rotate(-3deg); }
+}
+
+@keyframes floatGhostC {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(22px) translateY(-18px); }
+}
+
+/* Konten utama di atas background */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+header h1 {
+  font-size: 2.25rem;
+  color: #ef4444;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+}
+
+header p {
+  color: #a1a1aa;
+  margin-bottom: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+input,
+select,
+button {
+  background-color: rgba(24, 24, 27, 0.88);
+  color: #e4e4e7;
+  border: 1px solid #27272a;
+  padding: 0.65rem 0.95rem;
+  border-radius: 7px;
+  font-size: 0.94rem;
+  backdrop-filter: blur(6px);
+}
+
+input {
+  width: 280px;
+  max-width: 100%;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #ef4444;
+}
+
+button {
+  cursor: pointer;
+  background-color: #7f1d1d;
+  border-color: #991b1b;
+  font-weight: 600;
+}
+
+button:hover {
+  background-color: #991b1b;
+}
+
+.result-count {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: #d4d4d8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  background-color: rgba(24, 24, 27, 0.84);
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 1.25rem;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #ef4444;
+}
+
+.card .meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #f87171;
+  margin-bottom: 0.5rem;
+}
+
+.card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+.card .director {
+  font-size: 0.82rem;
+  color: #a1a1aa;
+  margin-bottom: 0.65rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #d4d4d8;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+#emptyState {
+  text-align: center;
+  color: #a1a1aa;
+  margin-top: 2rem;
+  background-color: rgba(24, 24, 27, 0.8);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #27272a;
+}

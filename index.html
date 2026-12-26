@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip Horor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background gambar hantu (SVG inline agar langsung jalan di Live Server) -->
+  <div class="ghost-bg" aria-hidden="true">
+    <svg class="ghost ghost-1" viewBox="0 0 160 200" fill="none">
+      <path
+        d="M80 12C43 12 18 42 18 82V182L42 164L64 184L80 166L96 184L118 164L142 182V82C142 42 117 12 80 12Z"
+        fill="currentColor"
+      />
+      <circle cx="58" cy="78" r="10" fill="#09090b" />
+      <circle cx="102" cy="78" r="10" fill="#09090b" />
+      <ellipse cx="80" cy="108" rx="11" ry="15" fill="#09090b" />
+    </svg>
+
+    <svg class="ghost ghost-2" viewBox="0 0 160 200" fill="none">
+      <path
+        d="M80 12C43 12 18 42 18 82V182L42 164L64 184L80 166L96 184L118 164L142 182V82C142 42 117 12 80 12Z"
+        fill="currentColor"
+      />
+      <circle cx="58" cy="78" r="9" fill="#09090b" />
+      <circle cx="102" cy="78" r="9" fill="#09090b" />
+      <circle cx="80" cy="108" r="8" fill="#09090b" />
+    </svg>
+
+    <svg class="ghost ghost-3" viewBox="0 0 160 200" fill="none">
+      <path
+        d="M80 12C43 12 18 42 18 82V182L42 164L64 184L80 166L96 184L118 164L142 182V82C142 42 117 12 80 12Z"
+        fill="currentColor"
+      />
+      <circle cx="58" cy="78" r="9" fill="#09090b" />
+      <circle cx="102" cy="78" r="9" fill="#09090b" />
+      <ellipse cx="80" cy="108" rx="9" ry="12" fill="#09090b" />
+    </svg>
+  </div>
+
+  <div class="app">
+    <header>
+      <h1>Arsip Horor</h1>
+      <p>Kurasi film horor lintas era — cari berdasarkan judul, subgenre, dekade, atau tahun rilis.</p>
+
+      <div class="controls">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari judul, sutradara, atau subgenre..."
+        />
+
+        <select id="decadeFilter">
+          <option value="all">Semua Dekade</option>
+          <option value="1970">1970-an</option>
+          <option value="1980">1980-an</option>
+          <option value="1990">1990-an</option>
+          <option value="2000">2000-an</option>
+          <option value="2010">2010-an</option>
+          <option value="2020">2020-an</option>
+        </select>
+
+        <select id="yearFilter">
+          <option value="all">Semua Tahun</option>
+        </select>
+
+        <button type="button" id="resetFilterBtn">Reset</button>
+      </div>
+
+      <p id="resultCount" class="result-count"></p>
+    </header>
+
+    <main>
+      <div id="movieList" class="grid"></div>
+      <p id="emptyState" class="hidden">Tidak ada film yang cocok dengan filter.</p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
